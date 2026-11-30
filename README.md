@@ -54,7 +54,7 @@ The results screen also lists mean and median RT (ms) for reference.
 
 ---
 
-## Design Rationale (draft, ~240 words)
+## Design Rationale
 
 Traditional PVTs are deliberately monotonous: users stare at an empty screen waiting for a counter, which quickly feels like a chore. **Focus Sprout** re-frames the PVT as an *ambient study companion*. While students read or work, a small potted plant sits in the screen's corner; at unpredictable moments (uniform random ISI, 1–4 s in the brief version) it suddenly wilts, and the user "waters" it by pressing the spacebar. Fast responses make the plant grow leaves and eventually bloom, giving a light sense of care and progress instead of a sterile number. When a sliding window detects rising RTs or repeated lapses, the plant shows a sleepy "zZ" and gently suggests a break, turning vigilance measurement into actionable, context-aware feedback.
 
