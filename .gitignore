@@ -1,6 +1,1 @@
-__pycache__/
-*.pyc
 .DS_Store
-task1/*_summary.csv
-task1/*_summary.md
-task1/*_rt_plot.png
