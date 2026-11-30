@@ -209,7 +209,7 @@ def plot(trials, m, out_png, title):
     ax1.set_ylim(0, max(560, max(t["rt"] for t in trials) + 40))
     ax1.set_xlabel("Time in session (s)")
     ax1.set_ylabel("Reaction time (ms)")
-    ax1.set_title("RT across the 3-min session", loc="left", color=INK)
+    ax1.set_title("RT over time", loc="left", color=INK)
     ax1.legend(frameon=False, fontsize=8, loc="upper right", ncol=4, bbox_to_anchor=(1, 1.12))
 
     rts = [t["rt"] for t in trials if t["rt"] >= FALSE_START_MS]
