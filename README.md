@@ -7,7 +7,7 @@ HCI Assignment 3 · Task 2 · Human-Computer Interaction, Autumn 2026
 ## How to run
 1. Open the **Live demo** link above, or download the repo and double-click `index.html` (Chrome / Edge recommended; no install or server needed).
 2. Press F11 for full screen, choose the settings, and click 「開始專注」.
-3. When the plant in the bottom-right corner wilts (turns brown and droops, and the card background turns amber), press **Space** right away, or click the plant.
+3. When the plant on the left side of the screen wilts (turns brown and droops, and the card background turns amber), press **Space** right away, or click the plant.
 4. At the end (3 minutes by default) the report screen appears with the 7 PVT metrics, the trial counts, an RT-over-time chart, and buttons to download the CSV / JSON.
 
 ## Files
@@ -54,9 +54,9 @@ The results screen also lists mean and median RT (ms) for reference.
 
 ---
 
-## Design Rationale
+## Design Rationale (draft, ~240 words)
 
-Traditional PVTs are deliberately monotonous: users stare at an empty screen waiting for a counter, which quickly feels like a chore. **Focus Sprout** re-frames the PVT as an *ambient study companion*. While students read or work, a small potted plant sits in the screen's corner; at unpredictable moments (uniform random ISI, 1–4 s in the brief version) it suddenly wilts, and the user "waters" it by pressing the spacebar. Fast responses make the plant grow leaves and eventually bloom, giving a light sense of care and progress instead of a sterile number. When a sliding window detects rising RTs or repeated lapses, the plant shows a sleepy "zZ" and gently suggests a break, turning vigilance measurement into actionable, context-aware feedback.
+Traditional PVTs are deliberately monotonous: users stare at an empty screen waiting for a counter, which quickly feels like a chore. **Focus Sprout** re-frames the PVT as an *ambient study companion*. While students read or work, a large potted plant sits at the left edge of the screen; at unpredictable moments (uniform random ISI, 1–4 s in the brief version) it suddenly wilts, and the user "waters" it by pressing the spacebar. Fast responses make the plant grow leaves and eventually bloom, giving a light sense of care and progress instead of a sterile number. When a sliding window detects rising RTs or repeated lapses, the plant shows a sleepy "zZ" and gently suggests a break, turning vigilance measurement into actionable, context-aware feedback.
 
 Measurement validity is preserved by keeping the stimulus at a **fixed location and size**, responding with a **single, stationary key** (so Fitts's-Law movement time is effectively zero and RT reflects alertness, not pointing skill), and timestamping onset and input with the browser's high-resolution clock. The plant never changes during the ISI, so the game layer adds no predictive cues; pre-stimulus presses are logged as false starts.
 

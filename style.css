@@ -77,27 +77,27 @@ input[type=text], input[type=number], select {
 .mini-stats { display: flex; gap: 18px; color: var(--muted); font-size: 14px; flex: 1; }
 .mini-stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
-.study { flex: 1; position: relative; display: flex; padding: 28px 28px 28px 48px; }
+.study { flex: 1; position: relative; display: flex; padding: 28px 28px 28px 500px; }
 .reading {
   max-width: 680px; line-height: 2; font-size: 17px;
   height: calc(100vh - 140px); overflow-y: auto; padding-right: 20px;
 }
 .reading p { margin: 0 0 14px; }
 
-/* 盆栽固定在右下角：位置、大小在整個 session 中都不變 */
+/* 盆栽固定在左側正中間：位置、大小在整個 session 中都不變 */
 .widget {
-  position: fixed; right: 40px; bottom: 32px; width: 320px;
+  position: fixed; left: 40px; top: calc(50% + 35px); transform: translateY(-50%); width: 420px;
   display: flex; flex-direction: column; align-items: center;
   background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
   padding: 14px 10px 10px; box-shadow: 0 10px 30px rgba(60, 50, 30, .10);
 }
 /* 刺激期間 widget 底色同步變暖色，提高周邊視覺的顯著性（與枯萎同一個 frame 切換） */
 .widget.thirsty { background: #fbe7c6; border-color: #e9b86a; }
-/* 盆栽放大 1.4 倍（原本 200×220） */
-#plantSvg { width: 280px; height: 308px; }
+/* 盆栽放大 1.9 倍（原本 200×220），固定在畫面左側正中間 */
+#plantSvg { width: 380px; height: 418px; }
 .plant-btn { border: 0; background: transparent; padding: 0; cursor: pointer; line-height: 0; }
 .plant-btn:focus { outline: none; }
-.widget-hint { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.widget-hint { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
 kbd {
   font-family: inherit; font-size: 12px; padding: 1px 6px; border-radius: 5px;
   border: 1px solid var(--line); background: #fff;
