@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Sprout — 讀書微型 PVT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ 設定畫面 ============ -->
+<section id="setup" class="screen active">
+  <div class="card setup-card">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" class="brand-icon" aria-hidden="true">
+        <path d="M32 58V30" stroke="#3f7d4e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32 36C20 36 13 28 12 16c12 0 20 7 20 20z" fill="#5fa86f"/>
+        <path d="M32 30c0-12 8-20 20-20-1 12-8 20-20 20z" fill="#7cc488"/>
+      </svg>
+      <div>
+        <h1>Focus Sprout</h1>
+        <p class="sub">讀書時陪你的小盆栽，一邊照顧它，一邊量測你的警覺度</p>
+      </div>
+    </div>
+
+    <ol class="howto">
+      <li>開始後，在左邊閱讀或做自己的事。</li>
+      <li>右下角的盆栽會在<strong>隨機時間</strong>突然枯萎（變成褐色並垂下）。</li>
+      <li>一看到就<strong>立刻按空白鍵</strong>（或點擊盆栽）幫它澆水。</li>
+      <li>不要提早按，提早按會被記為「搶按」。</li>
+      <li>反應變慢、恍神次數變多時，盆栽會建議你休息。</li>
+    </ol>
+
+    <div class="form-grid">
+      <label>受試者代號
+        <input id="pid" type="text" value="P01" maxlength="20">
+      </label>
+      <label>時間長度
+        <select id="duration">
+          <option value="180" selected>作業 Demo（3 分鐘）</option>
+          <option value="600">專注 10 分鐘</option>
+          <option value="1500">番茄鐘 25 分鐘</option>
+        </select>
+      </label>
+      <label>刺激間隔 ISI
+        <select id="isiPreset">
+          <option value="1000-4000" selected>PVT-B：1–4 秒</option>
+          <option value="1000-3000">1–3 秒</option>
+          <option value="2000-10000">標準 PVT：2–10 秒</option>
+          <option value="custom">自訂…</option>
+        </select>
+      </label>
+      <label class="custom-isi hidden">自訂 ISI（毫秒）
+        <span class="pair">
+          <input id="isiMin" type="number" value="1000" min="500" step="100"> –
+          <input id="isiMax" type="number" value="4000" min="600" step="100">
+        </span>
+      </label>
+      <label>Lapse 門檻（毫秒）
+        <input id="lapseMs" type="number" value="500" min="200" step="5">
+      </label>
+      <label class="check">
+        <input id="sound" type="checkbox"> 枯萎時加上提示音（多模態）
+      </label>
+    </div>
+
+    <button id="startBtn" class="btn primary big">開始專注</button>
+    <p class="note">請把瀏覽器開到全螢幕（F11），過程中不要切換分頁。切換分頁時會自動暫停。</p>
+  </div>
+</section>
+
+<!-- ============ 進行中 ============ -->
+<section id="session" class="screen">
+  <header class="topbar">
+    <div class="timer"><span id="timeLeft">03:00</span><small>剩餘時間</small></div>
+    <div class="meter-wrap">
+      <small>精神值</small>
+      <div class="meter"><div id="meterFill"></div></div>
+    </div>
+    <div class="mini-stats">
+      <span>澆水 <b id="statWater">0</b></span>
+      <span>恍神 <b id="statLapse">0</b></span>
+      <span>搶按 <b id="statFS">0</b></span>
+    </div>
+    <button id="endBtn" class="btn ghost">提早結束</button>
+  </header>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <main class="study">
+    <article class="reading">
+      <h2>閱讀材料：注意力為什麼會「掉線」？</h2>
+      <p>人類的持續性注意力（sustained attention）並不是一條平穩的直線，而是會隨時間、睡眠狀態與生理時鐘起伏。當我們長時間專注於單調的工作時，大腦維持警覺所需付出的資源會逐漸增加，表現也隨之下滑，這種現象稱為「警覺遞減」（vigilance decrement）。</p>
+      <p>心理動作警覺測驗（Psychomotor Vigilance Test, PVT）是量測持續性注意力最常用的行為工具之一。受試者只需要在刺激出現時盡快按鍵，刺激出現的時間點則是隨機的，因此無法靠預期或節奏取巧。研究者會分析反應時間的平均值、中位數、最慢的反應，以及超過一定門檻的「失誤」（lapse）。</p>
+      <p>睡眠剝奪對 PVT 的影響特別明顯：反應時間的分布會往右拉長，偶爾出現非常慢的反應，甚至完全沒有反應。這些短暫的「微睡眠」往往連當事人自己都沒有察覺，這也是疲勞駕駛危險的原因之一。</p>
+      <p>對學生而言，讀書時的專注力也遵循類似的規律。連續學習一段時間後，理解與記憶的效率會下降，但我們通常要等到「整頁都看不進去」才會發現。如果能在注意力下滑的早期就收到提醒，適時休息，往往比硬撐更有效率。</p>
+      <p>番茄工作法（Pomodoro Technique）建議以 25 分鐘專注加 5 分鐘休息為一個循環。不過每個人的疲勞速度不同，固定的時間未必最適合。若能以客觀的行為指標，例如反應時間與失誤次數，來判斷何時需要休息，就能讓休息時機更貼近個人狀態。</p>
+      <p>環境運算（ambient computing）與「冷靜科技」（calm technology）的設計理念主張：科技應該待在注意力的邊緣，只在必要時才移到中心。一個安靜待在螢幕角落、偶爾需要你照顧一下的小盆栽，就是這種想法的一個例子。</p>
+      <p class="muted">（你也可以忽略這篇文章，改做自己的作業或閱讀，只要盆栽保持在視線範圍內即可。）</p>
+    </article>
+
+    <!-- 盆栽 widget：固定位置、固定大小，刺激只在這裡出現 -->
+    <aside class="widget" aria-label="盆栽">
+      <div id="zzz" class="zzz hidden">z<sup>z</sup><sup>z</sup></div>
+      <div id="rtBubble" class="rt-bubble hidden"></div>
+      <button id="plantBtn" class="plant-btn" aria-label="幫盆栽澆水（或按空白鍵）">
+        <svg id="plantSvg" viewBox="0 0 200 220" width="200" height="220">
+          <!-- 健康的盆栽 -->
+          <g id="plantHealthy">
+            <path d="M100 160 V70" stroke="#3f7d4e" stroke-width="6" stroke-linecap="round"/>
+            <g class="leaf" data-i="0"><path d="M100 140 C70 140 52 124 48 100 C74 100 92 114 100 140Z" fill="#5fa86f"/></g>
+            <g class="leaf" data-i="1"><path d="M100 128 C130 128 148 112 152 88 C126 88 108 102 100 128Z" fill="#6db87c"/></g>
+            <g class="leaf" data-i="2"><path d="M100 110 C74 108 60 92 58 70 C80 72 96 86 100 110Z" fill="#7cc488"/></g>
+            <g class="leaf" data-i="3"><path d="M100 98 C126 96 140 80 142 58 C120 60 104 74 100 98Z" fill="#5fa86f"/></g>
+            <g class="leaf" data-i="4"><path d="M100 84 C80 80 72 64 74 46 C92 50 102 64 100 84Z" fill="#6db87c"/></g>
+            <g class="leaf" data-i="5"><path d="M100 78 C120 74 128 58 126 40 C108 44 98 58 100 78Z" fill="#7cc488"/></g>
+            <g id="flower" class="hidden">
+              <circle cx="100" cy="58" r="9" fill="#f6c453"/>
+              <g fill="#f28fa6">
+                <circle cx="100" cy="44" r="8"/><circle cx="113" cy="53" r="8"/>
+                <circle cx="108" cy="68" r="8"/><circle cx="92" cy="68" r="8"/>
+                <circle cx="87" cy="53" r="8"/>
+              </g>
+              <circle cx="100" cy="58" r="7" fill="#f6c453"/>
+            </g>
+          </g>
+          <!-- 枯萎的盆栽（刺激） -->
+          <g id="plantWilted" class="hidden">
+            <!-- 莖往旁邊彎下，葉子下垂、變褐色 -->
+            <path d="M100 156 C100 110 110 76 140 70 C156 68 164 80 162 98" stroke="#7a5a2e" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M100 126 C84 120 66 124 54 140 C72 146 90 140 100 126Z" fill="#a9772f"/>
+            <path d="M103 104 C88 94 70 92 58 102 C72 114 92 114 103 104Z" fill="#b8863b"/>
+            <path d="M118 80 C120 96 114 112 102 120 C98 104 104 88 118 80Z" fill="#9c6a28"/>
+            <path d="M162 98 C150 108 148 126 156 140 C168 128 170 112 162 98Z" fill="#a9772f"/>
+            <path d="M144 72 C156 84 172 88 184 82 C174 70 158 66 144 72Z" fill="#b8863b"/>
+            <!-- 水滴提示 -->
+            <path d="M40 22 C40 22 26 40 26 50 a14 14 0 0 0 28 0 C54 40 40 22 40 22Z" fill="#4aa3df"/>
+            <text x="40" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">!</text>
+          </g>
+          <!-- 花盆 -->
+          <path d="M58 160 H142 L132 210 H68 Z" fill="#c9764a"/>
+          <rect x="52" y="152" width="96" height="16" rx="4" fill="#d98b5f"/>
+        </svg>
+      </button>
+      <p class="widget-hint">看到枯萎就按 <kbd>Space</kbd></p>
+    </aside>
+  </main>
+
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="card"><h2>已暫停</h2><p>偵測到你切換了分頁或視窗。回到這個頁面後就會繼續。</p></div>
+  </div>
+</section>
+
+<!-- ============ 結果 ============ -->
+<section id="results" class="screen">
+  <div class="card results-card">
+    <h1>專注報告</h1>
+    <p id="resultMeta" class="sub"></p>
+    <div id="recommend" class="recommend"></div>
+
+    <h3>7 項 PVT 指標</h3>
+    <table class="metrics" id="metricsTable"></table>
+
+    <h3>試次統計</h3>
+    <table class="metrics" id="countTable"></table>
+
+    <h3>反應時間變化</h3>
+    <canvas id="rtChart" width="880" height="280"></canvas>
+    <p class="legend">
+      <span class="lg valid"></span>有效反應
+      <span class="lg lapse"></span>恍神 lapse
+      <span class="lg fs"></span>搶按 false start
+      <span class="lg alert"></span>休息提醒時間點
+    </p>
+
+    <div class="actions">
+      <button id="csvBtn" class="btn">下載原始資料 CSV</button>
+      <button id="jsonBtn" class="btn">下載摘要 JSON</button>
+      <button id="againBtn" class="btn primary">再來一次</button>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
