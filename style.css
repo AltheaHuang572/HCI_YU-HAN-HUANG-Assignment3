@@ -77,16 +77,16 @@ input[type=text], input[type=number], select {
 .mini-stats { display: flex; gap: 18px; color: var(--muted); font-size: 14px; flex: 1; }
 .mini-stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
 
-.study { flex: 1; position: relative; display: flex; padding: 28px 28px 28px 500px; }
+.study { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; gap: 56px; padding: 24px 40px; }
 .reading {
-  max-width: 680px; line-height: 2; font-size: 17px;
+  flex: 0 1 760px; max-width: 760px; line-height: 2; font-size: 17px;
   height: calc(100vh - 140px); overflow-y: auto; padding-right: 20px;
 }
 .reading p { margin: 0 0 14px; }
 
-/* 盆栽固定在左側正中間：位置、大小在整個 session 中都不變 */
+/* 盆栽在文章左側、上下置中；頁面本身不捲動（只有文章區捲動），所以盆栽位置、大小在整個 session 中都不變 */
 .widget {
-  position: fixed; left: 40px; top: calc(50% + 35px); transform: translateY(-50%); width: 420px;
+  position: relative; order: -1; flex: 0 0 420px; width: 420px;
   display: flex; flex-direction: column; align-items: center;
   background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
   padding: 14px 10px 10px; box-shadow: 0 10px 30px rgba(60, 50, 30, .10);
